@@ -7,8 +7,18 @@ const router = createBrowserRouter([
     path: '/',
     Component: PublicLayout,
     children: [
+       {
+        index:true,
+        lazy: async () => {
+          const module = await import('../pages/login/Login')
+
+          return {
+            Component: module.default,
+          }
+        },
+      },
       {
-        index: true,
+        path:"/home",
         lazy: async () => {
           const module = await import('../pages/home/Home')
 
@@ -31,16 +41,6 @@ const router = createBrowserRouter([
         path: '/register',
         lazy: async () => {
           const module = await import('../pages/register/Register')
-
-          return {
-            Component: module.default,
-          }
-        },
-      },
-      {
-        path: '/login',
-        lazy: async () => {
-          const module = await import('../pages/login/Login')
 
           return {
             Component: module.default,

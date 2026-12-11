@@ -29,7 +29,7 @@ const Login = () => {
       })
 
       if (response.status === 200) {
-        navigate('/')
+        navigate('/home')
       }
 
       console.log(response.data)
