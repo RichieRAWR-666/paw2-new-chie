@@ -30,7 +30,7 @@ const Register = () => {
       })
 
       if (response.status === 201) {
-        navigate('/home')
+        navigate('/')
       }
 
       console.log(response.data)
